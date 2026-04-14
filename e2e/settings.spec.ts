@@ -1,8 +1,7 @@
-import { test, expect } from "@playwright/test";
+import { test, expect } from "./fixtures";
 
 test.describe("Settings modal", () => {
-  test("opens when settings button is clicked", async ({ page }) => {
-    await page.goto("/");
+  test("opens when settings button is clicked", async ({ freshPage: page }) => {
     await page.getByTestId("settings-btn").click();
 
     const modal = page.getByTestId("settings-modal");
@@ -10,8 +9,7 @@ test.describe("Settings modal", () => {
     await expect(modal).toContainText("Session Settings");
   });
 
-  test("contains system prompt textarea", async ({ page }) => {
-    await page.goto("/");
+  test("contains system prompt textarea", async ({ freshPage: page }) => {
     await page.getByTestId("settings-btn").click();
 
     const promptArea = page.locator("[data-testid='settings-modal'] textarea");
@@ -22,16 +20,14 @@ test.describe("Settings modal", () => {
     expect(value).toContain("master storyteller");
   });
 
-  test("has save and cancel buttons", async ({ page }) => {
-    await page.goto("/");
+  test("has save and cancel buttons", async ({ freshPage: page }) => {
     await page.getByTestId("settings-btn").click();
 
     await expect(page.locator("[data-testid='settings-modal'] button:has-text('Save')")).toBeVisible();
     await expect(page.locator("[data-testid='settings-modal'] button:has-text('Cancel')")).toBeVisible();
   });
 
-  test("cancel closes modal without saving changes", async ({ page }) => {
-    await page.goto("/");
+  test("cancel closes modal without saving changes", async ({ freshPage: page }) => {
     await page.getByTestId("settings-btn").click();
 
     const modal = page.getByTestId("settings-modal");
@@ -42,8 +38,7 @@ test.describe("Settings modal", () => {
     await expect(modal).not.toBeVisible();
   });
 
-  test("save closes modal", async ({ page }) => {
-    await page.goto("/");
+  test("save closes modal", async ({ freshPage: page }) => {
     await page.getByTestId("settings-btn").click();
 
     const modal = page.getByTestId("settings-modal");

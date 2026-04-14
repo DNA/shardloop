@@ -1,8 +1,7 @@
-import { test, expect } from "@playwright/test";
+import { test, expect } from "./fixtures";
 
 test.describe("Chat interaction", () => {
-  test("typing and sending a message adds it to the chat", async ({ page }) => {
-    await page.goto("/");
+  test("typing and sending a message adds it to the chat", async ({ freshPage: page }) => {
     const textarea = page.getByTestId("input-textarea");
     const sendBtn = page.getByTestId("send-btn");
 
@@ -18,8 +17,7 @@ test.describe("Chat interaction", () => {
     await expect(textarea).toHaveValue("");
   });
 
-  test("Enter key sends the message", async ({ page }) => {
-    await page.goto("/");
+  test("Enter key sends the message", async ({ freshPage: page }) => {
     const textarea = page.getByTestId("input-textarea");
 
     await textarea.fill("I look around");
@@ -30,8 +28,7 @@ test.describe("Chat interaction", () => {
     await expect(userMsg).toContainText("I look around");
   });
 
-  test("Shift+Enter adds a newline instead of sending", async ({ page }) => {
-    await page.goto("/");
+  test("Shift+Enter adds a newline instead of sending", async ({ freshPage: page }) => {
     const textarea = page.getByTestId("input-textarea");
 
     await textarea.fill("Line one");
@@ -48,8 +45,7 @@ test.describe("Chat interaction", () => {
     expect(value).toContain("Line two");
   });
 
-  test("empty state disappears after first message", async ({ page }) => {
-    await page.goto("/");
+  test("empty state disappears after first message", async ({ freshPage: page }) => {
     await expect(page.getByTestId("empty-state")).toBeVisible();
 
     const textarea = page.getByTestId("input-textarea");

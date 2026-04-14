@@ -1,18 +1,13 @@
-import { test, expect } from "@playwright/test";
+import { test, expect } from "./fixtures";
 
 test.describe("Session management", () => {
-  test("new session button is visible", async ({ page }) => {
-    await page.goto("/");
+  test("new session button is visible", async ({ freshPage: page }) => {
     const newBtn = page.getByTestId("new-session-btn");
     await expect(newBtn).toBeVisible();
   });
 
-  test("clicking new session clears chat", async ({ page }) => {
-    await page.goto("/");
-
-    // Create a fresh session first
-    await page.getByTestId("new-session-btn").click();
-    // Wait for empty state to confirm clean slate
+  test("clicking new session clears chat", async ({ freshPage: page }) => {
+    // freshPage already gives us a clean session with empty state
     await expect(page.getByTestId("empty-state")).toBeVisible();
 
     // Send a message
@@ -21,7 +16,7 @@ test.describe("Session management", () => {
     await textarea.press("Enter");
     await expect(page.getByTestId("message-user").first()).toBeVisible();
 
-    // Click new session again
+    // Click new session
     await page.getByTestId("new-session-btn").click();
 
     // Chat should be cleared
@@ -29,8 +24,7 @@ test.describe("Session management", () => {
     await expect(userMsgs).toHaveCount(0);
   });
 
-  test("session selector is visible", async ({ page }) => {
-    await page.goto("/");
+  test("session selector is visible", async ({ freshPage: page }) => {
     const selector = page.getByTestId("session-selector");
     await expect(selector).toBeVisible();
   });

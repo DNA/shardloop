@@ -1,41 +1,35 @@
-import { test, expect } from "@playwright/test";
+import { test, expect } from "./fixtures";
 
 test.describe("App shell", () => {
-  test("page loads with correct title", async ({ page }) => {
-    await page.goto("/");
+  test("page loads with correct title", async ({ freshPage: page }) => {
     await expect(page).toHaveTitle(/ShardLoop/);
   });
 
-  test("shows header with logo and phase label", async ({ page }) => {
-    await page.goto("/");
+  test("shows header with logo and phase label", async ({ freshPage: page }) => {
     await expect(page.locator("h1")).toContainText("ShardLoop");
     await expect(page.locator("header")).toContainText("phase 1");
   });
 
-  test("shows empty state on fresh load", async ({ page }) => {
-    await page.goto("/");
+  test("shows empty state on fresh load", async ({ freshPage: page }) => {
     const emptyState = page.getByTestId("empty-state");
     await expect(emptyState).toBeVisible();
     await expect(emptyState).toContainText("Your story awaits");
   });
 
-  test("input textarea is visible and focusable", async ({ page }) => {
-    await page.goto("/");
+  test("input textarea is visible and focusable", async ({ freshPage: page }) => {
     const textarea = page.getByTestId("input-textarea");
     await expect(textarea).toBeVisible();
     await textarea.focus();
     await expect(textarea).toBeFocused();
   });
 
-  test("send button is visible but disabled when input is empty", async ({ page }) => {
-    await page.goto("/");
+  test("send button is visible but disabled when input is empty", async ({ freshPage: page }) => {
     const sendBtn = page.getByTestId("send-btn");
     await expect(sendBtn).toBeVisible();
     await expect(sendBtn).toBeDisabled();
   });
 
-  test("send button enables when text is entered", async ({ page }) => {
-    await page.goto("/");
+  test("send button enables when text is entered", async ({ freshPage: page }) => {
     const textarea = page.getByTestId("input-textarea");
     const sendBtn = page.getByTestId("send-btn");
 
@@ -43,8 +37,7 @@ test.describe("App shell", () => {
     await expect(sendBtn).toBeEnabled();
   });
 
-  test("settings button opens settings modal", async ({ page }) => {
-    await page.goto("/");
+  test("settings button opens settings modal", async ({ freshPage: page }) => {
     const settingsBtn = page.getByTestId("settings-btn");
     await settingsBtn.click();
 
@@ -52,8 +45,7 @@ test.describe("App shell", () => {
     await expect(modal).toBeVisible();
   });
 
-  test("settings modal closes on backdrop click", async ({ page }) => {
-    await page.goto("/");
+  test("settings modal closes on backdrop click", async ({ freshPage: page }) => {
     await page.getByTestId("settings-btn").click();
     const modal = page.getByTestId("settings-modal");
     await expect(modal).toBeVisible();
