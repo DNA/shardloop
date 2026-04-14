@@ -1,0 +1,52 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cinzel", serif;
+  --font-prose: "Crimson Pro", serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-prose);
+    background-color: var(--color-slate-950);
+    color: var(--color-slate-100);
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--color-slate-950);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-slate-700);
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-violet-600);
+  }
+}
+
+@layer components {
+  .cursor-blink::after {
+    content: "\25CA";
+    animation: blink 0.8s infinite;
+    color: var(--color-violet-500);
+    margin-left: 2px;
+  }
+
+  .message-enter {
+    animation: fade-in 0.3s ease-out;
+  }
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}

@@ -20,9 +20,36 @@ run = "bun shardloop.ts"
 description = "Start with custom flags (e.g. mise run dev:opts -- --model dolphin-llama3:70b --port 8080)"
 run = "bun shardloop.ts {{arg(rest=true)}}"
 
+[tasks."dev:ui"]
+description = "Start Vite dev server (frontend HMR on :5173)"
+run = "bunx vite dev"
+
 [tasks.build]
-description = "Compile to single executable"
-run = "bun build --compile shardloop.ts --outfile shardloop"
+description = "Build frontend + compile to single executable"
+run = """
+bunx vite build
+bun build --compile shardloop.ts --outfile shardloop
+"""
+
+[tasks."build:ui"]
+description = "Build frontend only"
+run = "bunx vite build"
+
+[tasks.test]
+description = "Run unit + integration tests"
+run = "bun test"
+
+[tasks."test:watch"]
+description = "Run tests in watch mode"
+run = "bun test --watch"
+
+[tasks."test:e2e"]
+description = "Run Playwright browser tests"
+run = "bunx playwright test"
+
+[tasks."test:all"]
+description = "Run all tests (unit + integration + e2e)"
+depends = ["test", "test:e2e"]
 
 [tasks.typecheck]
 description = "Type-check with TypeScript 6 (tsc)"

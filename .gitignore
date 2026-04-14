@@ -3,9 +3,18 @@
 
 # Build output
 shardloop
+dist/
 
-# Dependencies (Phase 2+)
+# Dependencies
 node_modules/
 
 # Session data
 .shardloop/
+
+# Playwright
+test-results/
+playwright-report/
+
+# Editor
+*.swp
+*.swo
