@@ -1,0 +1,36 @@
+#!/usr/bin/env bash
+#MISE description="Check server + Ollama connectivity"
+set -euo pipefail
+
+PORT="${SHARDLOOP_PORT:-3000}"
+OLLAMA_URL="${SHARDLOOP_OLLAMA:-http://localhost:11434}"
+
+red()   { printf "\033[1;31m%s\033[0m" "$*"; }
+green() { printf "\033[1;32m%s\033[0m" "$*"; }
+dim()   { printf "\033[2m%s\033[0m" "$*"; }
+
+# ── Check Ollama ─────────────────────────────────────────────
+printf "  Ollama (%s): " "$(dim "$OLLAMA_URL")"
+if ollama_res=$(curl -sf "$OLLAMA_URL/api/tags" 2>/dev/null); then
+  models=$(echo "$ollama_res" | bun -e '
+    const d = await Bun.stdin.json();
+    console.log((d.models || []).map(m => m.name).join(", ") || "no models")
+  ')
+  echo "$(green "OK") — models: $models"
+else
+  echo "$(red "NOT RUNNING")"
+  echo "         Start with: mise run ollama:serve"
+fi
+
+# ── Check ShardLoop server ───────────────────────────────────
+printf "  Server (:%s): " "$PORT"
+if server_res=$(curl -sf "http://localhost:$PORT/api/health" 2>/dev/null); then
+  active_model=$(echo "$server_res" | bun -e '
+    const d = await Bun.stdin.json();
+    console.log(d.activeModel || "unknown")
+  ')
+  echo "$(green "OK") — model: $active_model"
+else
+  echo "$(red "NOT RUNNING")"
+  echo "         Start with: mise run dev"
+fi
