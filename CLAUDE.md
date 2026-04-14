@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ShardLoop is a locally-hosted interactive fiction engine with multi-layered agentic memory. It solves LLM context loss in long storytelling sessions through vector retrieval, entity extraction, and dynamic NPC persona generation — all running 100% locally via Ollama.
 
-**Current state:** Pre-implementation. `reference.ts` contains a working Phase 1 single-file prototype. `SPEC.md` is the authoritative technical specification. `EVAL.md` defines the evaluation framework.
+**Current state:** Phase 1 implemented. `reference.ts` is the behavioral reference. `src/` contains the modular implementation. `SPEC.md` is the authoritative technical specification. `EVAL.md` defines the evaluation framework.
 
 ## Hard Rules
 
@@ -18,7 +18,7 @@ ShardLoop is a locally-hosted interactive fiction engine with multi-layered agen
 - **Runtime:** Bun (not Node.js — use `Bun.serve()`, `bun:sqlite`, `Bun.file()`, `Bun.write()`)
 - **Language:** TypeScript 6 (strict mode), TS7 native preview as canary
 - **LLM Backend:** Ollama (localhost, `/api/chat` for generation, `/api/embed` for embeddings)
-- **Frontend:** Vue 3 SFC + Vite + Tailwind CSS v4 (`@tailwindcss/vite` plugin)
+- **Frontend:** Vue 3 SFC + Vite + Tailwind CSS v4 (`@tailwindcss/vite` plugin) + VueUse (`@vueuse/core`)
 - **Storage:** JSONL for turn history, SQLite (Bun built-in) for shards/personas, ChromaDB for vectors
 - **Testing:** `bun:test` for unit/integration, `@playwright/test` for E2E browser tests
 - **Target:** Single-file executable via `bun build --compile`
@@ -132,6 +132,8 @@ dist/                     — Vite build output (gitignored)
 - **Dev mode:** Vite on `:5173` (frontend HMR) + Bun on `:3000` (API). Vite proxies `/api/*` to Bun.
 - **Production mode:** `vite build` → `dist/` → Bun serves static files + API on `:3000`.
 - **ChromaDB fallback:** If ChromaDB causes bundling issues with `bun build --compile`, fall back to SQLite + manual cosine similarity (see SPEC.md §8.3).
+- **VueUse composables:** Prefer VueUse composables over manual DOM/reactive patterns when they genuinely simplify code (e.g., `useTextareaAutosize`, `useDateFormat`). Don't force VueUse on imperative patterns (fetch calls, streaming) or trivial one-liners where it adds complexity without benefit. When working on Vue frontend code, use the `vueuse-functions` skill together with Context7 (`/websites/vueuse`) to look up the right composable and its API before implementing.
+- **Build artifact cleanup:** Always `rm -rf dist` after `vite build` verification — leftover `dist/` breaks the server test that checks the "no dist" fallback HTML.
 
 ## UI Design
 

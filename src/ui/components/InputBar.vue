@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { ref, onMounted, nextTick } from 'vue'
+import { onMounted, nextTick } from 'vue'
+import { useTextareaAutosize } from '@vueuse/core'
 
 defineProps<{
   disabled?: boolean
@@ -9,15 +10,7 @@ const emit = defineEmits<{
   send: [text: string]
 }>()
 
-const input = ref('')
-const textareaRef = ref<HTMLTextAreaElement | null>(null)
-
-function autoResize() {
-  const el = textareaRef.value
-  if (!el) return
-  el.style.height = 'auto'
-  el.style.height = Math.min(el.scrollHeight, 200) + 'px'
-}
+const { textarea, input, triggerResize } = useTextareaAutosize()
 
 function handleKeydown(e: KeyboardEvent) {
   if (e.key === 'Enter' && !e.shiftKey) {
@@ -32,13 +25,13 @@ function submit() {
   emit('send', text)
   input.value = ''
   nextTick(() => {
-    autoResize()
-    textareaRef.value?.focus()
+    triggerResize()
+    textarea.value?.focus()
   })
 }
 
 onMounted(() => {
-  textareaRef.value?.focus()
+  textarea.value?.focus()
 })
 </script>
 
@@ -46,14 +39,13 @@ onMounted(() => {
   <footer class="shrink-0 border-t border-slate-700 bg-zinc-900 px-6 py-4">
     <div class="flex items-end gap-2.5">
       <textarea
-        ref="textareaRef"
+        ref="textarea"
         v-model="input"
         data-testid="input-textarea"
         class="flex-1 resize-none rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 font-prose text-base text-slate-100 placeholder-slate-500 transition-colors focus:border-violet-600 focus:outline-none focus:ring-2 focus:ring-violet-500/20"
         placeholder="What do you do?"
         rows="1"
         :disabled="disabled"
-        @input="autoResize"
         @keydown="handleKeydown"
       ></textarea>
       <button

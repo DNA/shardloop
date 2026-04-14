@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
+import { useDateFormat } from '@vueuse/core'
 
 interface Session {
   id: string
@@ -27,8 +28,7 @@ const sorted = computed(() =>
 )
 
 function formatDate(iso: string): string {
-  const d = new Date(iso)
-  return d.toLocaleDateString(undefined, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })
+  return useDateFormat(new Date(iso), 'MMM D, HH:mm').value
 }
 </script>
 
