@@ -2,10 +2,9 @@
   "name": "shardloop",
   "private": true,
   "devDependencies": {
-    "@types/bun": "latest"
-  },
-  "peerDependencies": {
-    "typescript": "^5"
+    "@types/bun": "latest",
+    "typescript": "^6.0.2",
+    "@typescript/native-preview": "latest"
   },
   "dependencies": {
     "tailwindcss": "^4.2.2",

@@ -24,6 +24,14 @@ run = "bun shardloop.ts {{arg(rest=true)}}"
 description = "Compile to single executable"
 run = "bun build --compile shardloop.ts --outfile shardloop"
 
+[tasks.typecheck]
+description = "Type-check with TypeScript 6 (tsc)"
+run = "bunx tsc --noEmit"
+
+[tasks."typecheck:canary"]
+description = "Type-check with TypeScript 7 native preview (tsgo)"
+run = "bunx tsgo --noEmit"
+
 # health task lives in .mise/tasks/health (file task)
 
 # ── Ollama helpers ───────────────────────────────────────────

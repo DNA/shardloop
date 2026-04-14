@@ -1,5 +1,8 @@
 {
   "compilerOptions": {
+    // Bun type definitions (required: TS6+ defaults types to [])
+    "types": ["bun"],
+
     // Environment setup & latest features
     "lib": ["ESNext"],
     "target": "ESNext",
