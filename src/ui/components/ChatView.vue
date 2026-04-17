@@ -3,8 +3,12 @@ import { ref, watch, nextTick } from 'vue'
 import ChatMessage from './ChatMessage.vue'
 
 const props = defineProps<{
-  messages: { role: string; content: string }[]
+  messages: { role: string; content: string; durationMs?: number; modelName?: string }[]
   streaming: boolean
+}>()
+
+const emit = defineEmits<{
+  regenerate: [index: number]
 }>()
 
 const scrollContainer = ref<HTMLElement | null>(null)
@@ -38,6 +42,10 @@ watch(
         :key="i"
         :message="msg"
         :is-streaming="streaming && i === messages.length - 1 && msg.role === 'assistant'"
+        :duration-ms="msg.durationMs"
+        :model-name="msg.modelName"
+        :show-regenerate="!streaming && msg.role === 'assistant'"
+        @regenerate="emit('regenerate', i)"
       />
 
       <!-- Thinking indicator when streaming but no assistant message yet -->

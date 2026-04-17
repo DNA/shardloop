@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref, onMounted } from 'vue'
-import { DEFAULT_SYSTEM_PROMPT, DEFAULT_MODEL } from '../defaults'
+import { DEFAULT_SYSTEM_PROMPT, DEFAULT_MODEL, MODELS } from '../defaults'
 import ChatView from './components/ChatView.vue'
 import InputBar from './components/InputBar.vue'
 import EmptyState from './components/EmptyState.vue'
@@ -25,14 +25,14 @@ interface Message {
 }
 
 // --- State ---
-const messages = ref<{ role: string; content: string }[]>([])
+const messages = ref<{ role: string; content: string; durationMs?: number; modelName?: string }[]>([])
 const streaming = ref(false)
 const currentSessionId = ref<string | null>(null)
 const showSettings = ref(false)
 const model = ref(DEFAULT_MODEL)
 const systemPrompt = ref(DEFAULT_SYSTEM_PROMPT)
 const sessions = ref<Session[]>([])
-const models = ref<string[]>([])
+const models = ref<string[]>([...MODELS])
 
 // --- Settings binding ---
 const settingsValue = ref({ systemPrompt: systemPrompt.value, model: model.value })
@@ -49,7 +49,8 @@ async function fetchHealth() {
     const res = await fetch('/api/health')
     const data = await res.json()
     if (data.models?.length) {
-      models.value = data.models
+      const extra = (data.models as string[]).filter((m: string) => !MODELS.includes(m as typeof MODELS[number]))
+      models.value = [...MODELS, ...extra]
     }
     if (data.activeModel) {
       model.value = data.activeModel
@@ -111,24 +112,22 @@ function onSelectSession(id: string) {
 }
 
 // --- NDJSON streaming chat ---
-async function sendMessage(text: string) {
-  // Add user message immediately
-  messages.value.push({ role: 'user', content: text })
-
-  // Build the messages payload (system + full history)
+async function streamAssistantResponse() {
   const chatMessages = [
     { role: 'system', content: systemPrompt.value },
     ...messages.value.map((m) => ({ role: m.role, content: m.content })),
   ]
 
   streaming.value = true
+  const usedModel = model.value
+  const streamStart = performance.now()
 
   try {
     const res = await fetch('/api/chat', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        model: model.value,
+        model: usedModel,
         messages: chatMessages,
         stream: true,
         sessionId: currentSessionId.value,
@@ -140,7 +139,6 @@ async function sendMessage(text: string) {
       return
     }
 
-    // Add empty assistant message to fill in
     messages.value.push({ role: 'assistant', content: '' })
     const assistantIdx = messages.value.length - 1
 
@@ -154,7 +152,6 @@ async function sendMessage(text: string) {
 
       buffer += decoder.decode(value, { stream: true })
       const lines = buffer.split('\n')
-      // Keep the last (possibly incomplete) line in the buffer
       buffer = lines.pop() ?? ''
 
       for (const line of lines) {
@@ -166,7 +163,6 @@ async function sendMessage(text: string) {
             messages.value[assistantIdx].content += parsed.message.content
           }
           if (parsed.done) {
-            // Stream finished — update session ID if returned
             if (parsed.sessionId) {
               currentSessionId.value = parsed.sessionId
               await fetchSessions()
@@ -178,7 +174,6 @@ async function sendMessage(text: string) {
       }
     }
 
-    // Process any remaining buffer
     if (buffer.trim()) {
       try {
         const parsed = JSON.parse(buffer.trim())
@@ -197,7 +192,23 @@ async function sendMessage(text: string) {
     // Network error — leave partial message as-is
   } finally {
     streaming.value = false
+    const last = messages.value[messages.value.length - 1]
+    if (last?.role === 'assistant') {
+      last.durationMs = performance.now() - streamStart
+      last.modelName = usedModel
+    }
   }
+}
+
+async function sendMessage(text: string) {
+  messages.value.push({ role: 'user', content: text })
+  await streamAssistantResponse()
+}
+
+async function regenerateMessage(index: number) {
+  if (streaming.value) return
+  messages.value.splice(index)
+  await streamAssistantResponse()
 }
 
 // --- Lifecycle ---
@@ -223,9 +234,14 @@ onMounted(async () => {
           ShardLoop
         </h1>
         <span class="font-mono text-xs text-slate-500">phase 1</span>
-        <span class="rounded-md bg-zinc-800 px-2 py-0.5 font-mono text-[0.65rem] text-violet-400">
-          {{ model }}
-        </span>
+        <select
+          v-model="model"
+          class="cursor-pointer appearance-none rounded-md border border-transparent bg-zinc-800 px-2 py-0.5 pr-5 font-mono text-[0.65rem] text-violet-400 transition-colors hover:border-violet-500/40 focus:border-violet-500 focus:outline-none"
+          title="Switch model"
+          style="background-image: url('data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2210%22 height=%226%22><path d=%22M0 0l5 6 5-6z%22 fill=%22%238b5cf6%22/></svg>'); background-repeat: no-repeat; background-position: right 6px center;"
+        >
+          <option v-for="m in models" :key="m" :value="m" class="bg-zinc-900 text-slate-100">{{ m }}</option>
+        </select>
       </div>
 
       <div class="flex items-center gap-3">
@@ -251,6 +267,7 @@ onMounted(async () => {
       v-if="messages.length > 0 || streaming"
       :messages="messages"
       :streaming="streaming"
+      @regenerate="regenerateMessage"
     />
     <EmptyState v-else />
 

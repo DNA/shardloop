@@ -2,7 +2,9 @@
  * Shared defaults used by both the Bun server and the Vue frontend.
  */
 
-export const DEFAULT_MODEL = "dolphin-mistral";
+export const MODELS = ["dolphin-mistral", "gemma4:26b", "gemma4:31b"] as const;
+
+export const DEFAULT_MODEL = MODELS[0];
 
 export const DEFAULT_SYSTEM_PROMPT = `You are a master storyteller and game master for an immersive interactive fiction experience. Your role is to:
 

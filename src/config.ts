@@ -3,7 +3,7 @@ import { DEFAULT_MODEL } from "./defaults.ts";
 import { homedir } from "node:os";
 import { resolve } from "node:path";
 
-export { DEFAULT_SYSTEM_PROMPT, DEFAULT_MODEL } from "./defaults.ts";
+export { DEFAULT_SYSTEM_PROMPT, DEFAULT_MODEL, MODELS } from "./defaults.ts";
 
 const DEFAULTS = {
   model: DEFAULT_MODEL,

@@ -12,6 +12,10 @@ ollama = "latest"
 
 # ── Dev Tasks ────────────────────────────────────────────────
 
+[tasks."dev:all"]
+description = "Start all services (API + UI + Ollama) in parallel"
+depends = ["ollama:serve", "dev", "dev:ui"]
+
 [tasks.dev]
 description = "Start ShardLoop dev server"
 run = "bun shardloop.ts"
