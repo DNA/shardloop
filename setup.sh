@@ -45,7 +45,7 @@ mise trust 2>/dev/null || true
 ok "Project config trusted"
 
 # ── 5. Pull default Ollama model ─────────────────────────────
-MODEL="${SHARDLOOP_MODEL:-dolphin-mistral}"
+MODEL="${SHARDLOOP_MODEL:-gemma4:26b}"
 
 # Ollama needs to be running to pull models
 if ! curl -sf http://localhost:11434/api/tags &>/dev/null; then

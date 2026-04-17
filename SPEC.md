@@ -610,7 +610,7 @@ shardloop/
 
 | Flag | Short | Default | Description |
 |------|-------|---------|-------------|
-| `--model` | `-m` | `dolphin-mistral` | Ollama model for generation |
+| `--model` | `-m` | `gemma4:26b` | Ollama model for generation |
 | `--embed-model` | `-e` | `nomic-embed-text` | Ollama model for embeddings |
 | `--port` | `-p` | `3000` | HTTP server port |
 | `--ollama` | | `http://localhost:11434` | Ollama API base URL |
@@ -627,7 +627,7 @@ shardloop/
 
 All CLI flags can also be set via env vars with `SHARDLOOP_` prefix:
 ```bash
-SHARDLOOP_MODEL=dolphin-llama3:70b
+SHARDLOOP_MODEL=gemma4:26b
 SHARDLOOP_PORT=8080
 SHARDLOOP_OLLAMA=http://localhost:11434
 SHARDLOOP_DATA_DIR=~/.shardloop

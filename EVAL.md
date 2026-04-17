@@ -424,7 +424,7 @@ Each evaluation run produces a structured report:
     "vectors": true,
     "shards": true,
     "personas": true,
-    "model": "dolphin-llama3:70b"
+    "model": "gemma4:26b"
   },
   "turn_count": 25,
   "metrics": {

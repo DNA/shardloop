@@ -40,7 +40,7 @@ mise run ollama:pull           # pull default model
 # Development
 mise run dev                   # start Bun API server on :3000
 mise run dev:ui                # start Vite frontend on :5173 (HMR, proxies /api to :3000)
-mise run dev:opts -- --model dolphin-llama3:70b --port 8080
+mise run dev:opts -- --model gemma4:26b --port 8080
 mise run health                # check server + Ollama connectivity
 
 # Testing

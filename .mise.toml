@@ -2,7 +2,7 @@
 # https://mise.jdx.dev
 
 [env]
-SHARDLOOP_MODEL = "dolphin-mistral"
+SHARDLOOP_MODEL = "gemma4:26b"
 SHARDLOOP_PORT = "3000"
 SHARDLOOP_OLLAMA = "http://localhost:11434"
 
@@ -21,7 +21,7 @@ description = "Start ShardLoop dev server"
 run = "bun shardloop.ts"
 
 [tasks."dev:opts"]
-description = "Start with custom flags (e.g. mise run dev:opts -- --model dolphin-llama3:70b --port 8080)"
+description = "Start with custom flags (e.g. mise run dev:opts -- --model gemma4:26b --port 8080)"
 run = "bun shardloop.ts {{arg(rest=true)}}"
 
 [tasks."dev:ui"]

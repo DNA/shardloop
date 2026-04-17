@@ -2,7 +2,7 @@
  * Shared defaults used by both the Bun server and the Vue frontend.
  */
 
-export const MODELS = ["dolphin-mistral", "gemma4:26b", "gemma4:31b"] as const;
+export const MODELS = ["gemma4:26b", "gemma4:31b"] as const;
 
 export const DEFAULT_MODEL = MODELS[0];
 

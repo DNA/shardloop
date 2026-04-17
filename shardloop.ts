@@ -5,7 +5,7 @@
  * Parses CLI config, starts the HTTP server, and prints the startup banner.
  *
  * Usage: bun shardloop.ts [options]
- *   -m, --model <name>     Ollama model (default: dolphin-mistral)
+ *   -m, --model <name>     Ollama model (default: gemma4:26b)
  *   -p, --port <number>    Server port (default: 3000)
  *       --ollama <url>     Ollama API URL (default: http://localhost:11434)
  *   -d, --data-dir <path>  Data directory (default: ~/.shardloop)

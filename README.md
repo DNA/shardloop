@@ -15,13 +15,13 @@
 
 ```bash
 # Pull a model first (if you haven't)
-ollama pull dolphin-mistral
+ollama pull gemma4:26b
 
 # Start ShardLoop
 bun shardloop.ts
 
 # Or with options
-bun shardloop.ts --model dolphin-llama3:70b --port 8080
+bun shardloop.ts --model gemma4:26b --port 8080
 ```
 
 Open http://localhost:3000 and start your story!
@@ -30,7 +30,7 @@ Open http://localhost:3000 and start your story!
 
 | Flag | Default | Description |
 |------|---------|-------------|
-| `-m, --model` | `dolphin-mistral` | Ollama model name |
+| `-m, --model` | `gemma4:26b` | Ollama model name |
 | `-p, --port` | `3000` | Server port |
 | `--ollama` | `http://localhost:11434` | Ollama API URL |
 | `-h, --help` | — | Show help |
@@ -39,7 +39,7 @@ Open http://localhost:3000 and start your story!
 
 ```bash
 bun build --compile shardloop.ts --outfile shardloop
-./shardloop --model dolphin-mistral
+./shardloop --model gemma4:26b
 ```
 
 ## Architecture
@@ -54,8 +54,8 @@ bun build --compile shardloop.ts --outfile shardloop
 │         POST /api/chat → Proxy to Ollama      │
 │         GET /api/health → Health check        │
 ├──────────────────────────────────────────────┤
-│             Ollama (localhost)                 │
-│           dolphin-mistral / 70b               │
+│             Ollama (localhost)               │
+│                 gemma4:26b                   │
 └──────────────────────────────────────────────┘
 ```
 

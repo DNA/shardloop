@@ -5,7 +5,7 @@
  * ║  An agentic memory-augmented harness for immersive RP   ║
  * ║                                                          ║
  * ║  Usage: bun shardloop.ts [options]                       ║
- * ║    --model <name>   Ollama model (default: dolphin-mistral)
+ * ║    --model <name>   Ollama model (default: gemma4:26b)
  * ║    --port <number>  Server port (default: 3000)          ║
  * ║    --ollama <url>   Ollama API URL                       ║
  * ║                     (default: http://localhost:11434)     ║
@@ -16,7 +16,7 @@
 function parseArgs(): Config {
   const args = process.argv.slice(2);
   const config: Config = {
-    model: "dolphin-mistral",
+    model: "gemma4:26b",
     port: 3000,
     ollamaUrl: "http://localhost:11434",
   };
@@ -42,14 +42,14 @@ function parseArgs(): Config {
   Usage: bun shardloop.ts [options]
 
   Options:
-    -m, --model <name>   Ollama model name (default: dolphin-mistral)
+    -m, --model <name>   Ollama model name (default: gemma4:26b)
     -p, --port <number>  Server port (default: 3000)
     --ollama <url>       Ollama base URL (default: http://localhost:11434)
     -h, --help           Show this help message
 
   Examples:
     bun shardloop.ts
-    bun shardloop.ts --model dolphin-llama3:70b --port 8080
+    bun shardloop.ts --model gemma4:26b --port 8080
     bun shardloop.ts -m mistral -p 4000
         `);
         process.exit(0);

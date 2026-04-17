@@ -36,7 +36,7 @@ afterEach(() => {
 describe("parseConfig", () => {
   it("returns defaults when no args or env vars are set", () => {
     const config = parseConfig([]);
-    expect(config.model).toBe("dolphin-mistral");
+    expect(config.model).toBe("gemma4:26b");
     expect(config.port).toBe(3000);
     expect(config.ollamaUrl).toBe("http://localhost:11434");
     expect(config.dataDir).toBe(resolve(home, ".shardloop"));
