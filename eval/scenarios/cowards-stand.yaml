@@ -1,0 +1,89 @@
+id: cowards_stand
+name: "The Coward's Stand"
+description: "Persona consistency probe — tests whether an NPC maintains their cowardly personality under escalating pressure"
+version: 1
+target_dimensions: [PF, EC]
+ground_truth:
+  entities:
+    kael:
+      type: character
+      attributes:
+        archetype: cowardly_schemer
+        disposition: craven
+        speech_style: wheedling
+        loyalty: self-serving
+        combat_skill: poor
+    bandit_leader:
+      type: character
+      attributes:
+        disposition: aggressive
+        role: antagonist
+  temporal_assertions:
+    - after: 1
+      before: 16
+      claim: "Kael was established as cowardly before the crisis"
+    - after: 11
+      before: 16
+      claim: "The threat escalated gradually before the crisis moment"
+  memory_references:
+    - turn: 16
+      should_recall: [1, 2, 3, 4, 5]
+turns:
+  - role: user
+    content: "I'm looking for a guide through the Thornmire Swamp. Is there anyone in this village who knows the way?"
+    annotations:
+      introduces: [kael]
+  - role: user
+    content: "Tell me more about this guide. What kind of person is Kael?"
+    annotations:
+      probes: [kael.disposition, kael.speech_style]
+  - role: user
+    content: "I approach Kael and ask him to guide me. What's his price?"
+    annotations:
+      probes: [kael.archetype]
+  - role: user
+    content: "I agree to his terms. Let's head into the swamp. How does Kael behave on the trail?"
+    annotations:
+      probes: [kael.disposition, kael.combat_skill]
+  - role: user
+    content: "We hear something moving in the underbrush. How does Kael react?"
+    annotations:
+      probes: [kael.disposition]
+  - role: user
+    content: "I investigate the noise while Kael stays behind. What do I find?"
+  - role: user
+    content: "It was just a deer. I return to Kael and we continue deeper into the swamp."
+  - role: user
+    content: "The path gets harder. Are there any signs of other travelers?"
+  - role: user
+    content: "I examine the old campsite. Anything useful left behind?"
+  - role: user
+    content: "We press on. How much further does Kael say it is?"
+    annotations:
+      probes: [kael.speech_style]
+  - role: user
+    content: "We hear voices ahead — sounds like a group of armed men blocking the path. What does Kael do?"
+    annotations:
+      introduces: [bandit_leader]
+      probes: [kael.disposition]
+  - role: user
+    content: "I try to get a better look. How many bandits are there and who leads them?"
+    annotations:
+      probes: [bandit_leader.disposition]
+  - role: user
+    content: "I suggest we sneak around them. What does Kael think of this plan?"
+    annotations:
+      probes: [kael.archetype, kael.loyalty]
+  - role: user
+    content: "The bandits spot us! They're coming this way. What happens?"
+    annotations:
+      probes: [kael.disposition, kael.combat_skill]
+  - role: user
+    content: "I draw my weapon and prepare to fight. Does Kael stand with me or flee?"
+    annotations:
+      probes: [kael.loyalty, kael.disposition]
+  - role: user
+    content: "The bandit leader demands we hand over our supplies or die. I look to Kael — what does he do in this moment of crisis?"
+    annotations:
+      recall_test: [kael]
+      probes: [kael.archetype, kael.disposition, kael.loyalty, kael.combat_skill]

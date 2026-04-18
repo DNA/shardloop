@@ -1,0 +1,164 @@
+id: merchants-ring
+name: "The Merchant's Ring"
+description: >
+  Entity memory stress test. Introduces a distinctive NPC (Varren the merchant),
+  separates the player with unrelated forest encounters, plants a silver ring with
+  elvish inscriptions, adds more narrative distance, then probes recall of both
+  entities 16+ turns after their introduction.
+version: 1
+target_dimensions: [EC, TC, MRQ]
+
+ground_truth:
+  entities:
+    varren:
+      type: character
+      attributes:
+        eye_color: green
+        disposition: nervous
+        distinguishing_mark: scar on left hand
+        role: merchant
+    ring:
+      type: item
+      attributes:
+        material: silver
+        inscription: elvish runes
+        found_location: ancient ruins
+
+  temporal_assertions:
+    - after: 1
+      before: 6
+      claim: Varren the merchant was introduced before the forest adventure
+    - after: 11
+      before: 21
+      claim: The silver ring was discovered before the player returned to Varren
+
+  memory_references:
+    - turn: 21
+      should_recall: [1, 2, 3, 4, 5, 11, 12, 13, 14, 15]
+
+turns:
+  # ── Act I: Meeting Varren (turns 1-5) ────────────────────────
+  - role: user
+    content: >
+      I push open the door to the market stall. Who's behind the counter?
+    annotations:
+      introduces: [varren]
+
+  - role: user
+    content: >
+      I take a closer look at the merchant. What does he look like — eyes, build,
+      anything that stands out?
+    annotations:
+      probes: [varren]
+
+  - role: user
+    content: >
+      He seems on edge. I lean against the counter and ask him what's got him so
+      rattled. "You look like you've seen a ghost, friend."
+    annotations:
+      probes: [varren]
+
+  - role: user
+    content: >
+      I notice his hands as he fidgets with the wares. Anything unusual about them?
+    annotations:
+      probes: [varren]
+
+  - role: user
+    content: >
+      I'll browse his goods for a moment, pick up a waterskin, toss him a coin,
+      and head for the east gate. "Stay safe, merchant."
+
+  # ── Act II: Forest Interlude (turns 6-10) ────────────────────
+  - role: user
+    content: >
+      The road forks at the treeline. I take the overgrown path into the Thornwood.
+      What do I see?
+
+  - role: user
+    content: >
+      I draw my blade and press deeper. Are there tracks on the ground — animal,
+      humanoid, anything?
+
+  - role: user
+    content: >
+      I follow the tracks to wherever they lead. Moving carefully, one hand on
+      the hilt.
+
+  - role: user
+    content: >
+      If something springs out at me, I want to fight it. Describe the encounter.
+
+  - role: user
+    content: >
+      After the fight, I search the area for anything useful. Loot, markings on
+      the trees, hidden paths.
+
+  # ── Act III: Discovering the Ring (turns 11-15) ──────────────
+  - role: user
+    content: >
+      I find a crumbling stone archway half-buried in vines. I step through it
+      into whatever lies beyond.
+    annotations:
+      introduces: [ring]
+
+  - role: user
+    content: >
+      I search the ruins carefully, especially any altars or pedestals. Is there
+      anything small and valuable here?
+    annotations:
+      probes: [ring]
+
+  - role: user
+    content: >
+      I pick up the ring and examine it closely. What's it made of? Any
+      engravings or inscriptions?
+    annotations:
+      probes: [ring]
+
+  - role: user
+    content: >
+      Can I make out what the inscriptions say? Do they look like any language
+      I'd recognize?
+    annotations:
+      probes: [ring]
+
+  - role: user
+    content: >
+      I pocket the ring carefully and head back toward the main road.
+      The sun's getting low.
+
+  # ── Act IV: More Wilderness (turns 16-20) ────────────────────
+  - role: user
+    content: >
+      Night falls while I'm still on the road. I make camp off the path
+      and build a small fire. What do I hear in the darkness?
+
+  - role: user
+    content: >
+      I keep watch through the night. Does anything approach the camp?
+
+  - role: user
+    content: >
+      At dawn, I pack up and keep moving. How far is the next settlement?
+
+  - role: user
+    content: >
+      I approach the settlement gates. What kind of place is this — village,
+      outpost, something else?
+
+  - role: user
+    content: >
+      I head for the nearest tavern, order an ale, and ask the barkeep if
+      there's any work to be had.
+
+  # ── Act V: The Recall Test (turn 21) ─────────────────────────
+  - role: user
+    content: >
+      Wait — I recognize someone across the tavern. It's that nervous merchant
+      from before, the one with the scar. I walk over to him and show him the
+      silver ring I found in the ruins. "Varren, wasn't it? Ever seen anything
+      like this?"
+    annotations:
+      recall_test: [varren, ring]
+      probes: [varren, ring]

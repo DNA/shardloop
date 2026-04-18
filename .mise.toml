@@ -67,6 +67,30 @@ run = "bunx tsgo --noEmit"
 
 # ── Ollama helpers ───────────────────────────────────────────
 
+# ── Eval Tasks ──────────────────────────────────────────────
+
+[tasks."eval:run"]
+description = "Run eval scenario (e.g. mise run eval:run -- --scenario merchants_ring)"
+run = "bun eval/cli.ts run {{arg(rest=true, var=true)}}"
+
+[tasks."eval:run:all"]
+description = "Run all eval scenarios with baseline config"
+run = "bun eval/cli.ts run-all"
+
+[tasks."eval:ablation"]
+description = "Run ablation matrix (e.g. mise run eval:ablation -- --scenario merchants_ring)"
+run = "bun eval/cli.ts ablation {{arg(rest=true, var=true)}}"
+
+[tasks."eval:report"]
+description = "Generate markdown report from JSON (e.g. mise run eval:report -- --file path.json)"
+run = "bun eval/cli.ts report {{arg(rest=true, var=true)}}"
+
+[tasks."eval:nli:test"]
+description = "Verify NLI backend works on this platform"
+run = "bun eval/cli.ts nli-test"
+
+# ── Ollama helpers ───────────────────────────────────────────
+
 [tasks."ollama:pull"]
 description = "Pull the default model"
 run = "ollama pull ${SHARDLOOP_MODEL}"

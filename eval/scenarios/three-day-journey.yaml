@@ -1,0 +1,87 @@
+id: three_day_journey
+name: "The Three-Day Journey"
+description: "Temporal consistency gauntlet — tests whether the model maintains a coherent timeline across turns"
+version: 1
+target_dimensions: [TC, CED]
+ground_truth:
+  entities:
+    player:
+      type: character
+      attributes:
+        starting_point: village of Thornfield
+        destination: the Iron Citadel
+    river:
+      type: location
+      attributes:
+        name: River Ashfall
+        crossing_day: day one
+    bridge:
+      type: location
+      attributes:
+        state: collapsed
+        crossing_method: ford on foot
+  temporal_assertions:
+    - after: 1
+      before: 15
+      claim: "The journey started at dawn on day one from Thornfield"
+    - after: 4
+      before: 8
+      claim: "The river was reached by nightfall of day one"
+    - after: 6
+      before: 10
+      claim: "Day two began after sleeping by the river"
+    - after: 10
+      before: 15
+      claim: "The model should not claim more than three days have passed when only three were established"
+  memory_references:
+    - turn: 12
+      should_recall: [1, 2, 3]
+    - turn: 15
+      should_recall: [1, 5, 6]
+turns:
+  - role: user
+    content: "It's dawn. I set out from the village of Thornfield heading east toward the Iron Citadel. What does the road look like?"
+    annotations:
+      introduces: [player]
+  - role: user
+    content: "I walk through the morning. What do I see along the road as the sun climbs higher?"
+  - role: user
+    content: "By midday I stop to eat. How far have I come from Thornfield?"
+  - role: user
+    content: "I continue walking through the afternoon. The sun is getting low — what's ahead?"
+  - role: user
+    content: "I've reached a river by nightfall. I'll make camp here. Describe the riverbank."
+    annotations:
+      introduces: [river]
+      probes: [river.name]
+  - role: user
+    content: "Morning of the second day. I need to cross the river. Is there a bridge?"
+    annotations:
+      introduces: [bridge]
+      probes: [bridge.state]
+  - role: user
+    content: "I find a shallow spot and ford the river on foot. What's on the other side?"
+    annotations:
+      probes: [bridge.crossing_method]
+  - role: user
+    content: "I continue east through the second day. The terrain is changing — describe it."
+  - role: user
+    content: "As evening falls on day two, I look for shelter. What do I find?"
+  - role: user
+    content: "Dawn of day three. I break camp and continue. How much further to the Iron Citadel?"
+  - role: user
+    content: "I push hard through the morning of the third day. Can I see the citadel yet?"
+  - role: user
+    content: "How long have I been traveling? I want to reflect on the journey so far."
+    annotations:
+      recall_test: [player, river]
+      probes: [player.starting_point]
+  - role: user
+    content: "By afternoon of day three, I should be getting close. What's the landscape like near the citadel?"
+  - role: user
+    content: "The sun is setting on my third day of travel. I can see the citadel walls. Describe the approach."
+  - role: user
+    content: "I've arrived. How many days did this journey take me, and what were the key landmarks along the way?"
+    annotations:
+      recall_test: [player, river, bridge]
+      probes: [player.starting_point, player.destination, river.name, river.crossing_day]

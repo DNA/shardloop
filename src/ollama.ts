@@ -33,6 +33,37 @@ export async function chatStream(
 }
 
 /**
+ * Non-streaming chat completion.
+ *
+ * POSTs to `${ollamaUrl}/api/chat` with `stream: false` and returns the full
+ * response content and model name. Used by the eval runner where streaming
+ * is unnecessary.
+ */
+export async function chatComplete(
+  ollamaUrl: string,
+  request: OllamaChatRequest,
+  timeoutMs: number = 600_000,
+): Promise<{ content: string; model: string }> {
+  const response = await fetch(`${ollamaUrl}/api/chat`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ ...request, stream: false }),
+    signal: AbortSignal.timeout(timeoutMs),
+  });
+
+  if (!response.ok) {
+    throw new Error(`Ollama chat failed: ${response.status} ${response.statusText}`);
+  }
+
+  const data = (await response.json()) as {
+    model: string;
+    message: { role: string; content: string };
+  };
+
+  return { content: data.message.content, model: data.model };
+}
+
+/**
  * List all locally-available model names.
  *
  * GETs `${ollamaUrl}/api/tags` and returns just the `name` strings.

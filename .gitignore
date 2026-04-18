@@ -15,6 +15,10 @@ node_modules/
 test-results/
 playwright-report/
 
+# Eval results & model cache
+eval/results/
+eval/.cache/
+
 # Editor
 *.swp
 *.swo

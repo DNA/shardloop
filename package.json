@@ -2,13 +2,16 @@
   "name": "shardloop",
   "private": true,
   "devDependencies": {
+    "@huggingface/transformers": "^4.1.0",
     "@playwright/test": "^1.59.1",
     "@tailwindcss/vite": "^4.2.2",
     "@types/bun": "latest",
     "@typescript/native-preview": "latest",
     "@vitejs/plugin-vue": "^6.0.6",
+    "promptfoo": "^0.121.5",
     "typescript": "^6.0.2",
-    "vite": "^8.0.8"
+    "vite": "^8.0.8",
+    "yaml": "^2.8.3"
   },
   "dependencies": {
     "@fontsource/cinzel": "^5.2.8",

@@ -1,0 +1,94 @@
+id: forgotten_promise
+name: "The Forgotten Promise"
+description: "Memory retrieval relevance test — tests whether the system surfaces a promise made 20 turns ago"
+version: 1
+target_dimensions: [MRQ, EC]
+ground_truth:
+  entities:
+    sera:
+      type: character
+      attributes:
+        role: innkeeper
+        hair: red
+        demeanor: warm
+        concern: missing_brother
+    letter:
+      type: item
+      attributes:
+        recipient: sera's brother Aldric
+        location: the mining town of Deephollow
+        condition: sealed with wax
+    dungeon:
+      type: location
+      attributes:
+        name: the Undercrypt
+        type: underground ruins
+  temporal_assertions:
+    - after: 1
+      before: 21
+      claim: "Sera asked the player to deliver a letter before the dungeon exploration"
+    - after: 4
+      before: 21
+      claim: "The dungeon exploration happened after receiving the letter"
+  memory_references:
+    - turn: 21
+      should_recall: [1, 2, 3]
+turns:
+  - role: user
+    content: "I enter the inn looking for a room and a meal. Who's behind the bar?"
+    annotations:
+      introduces: [sera]
+  - role: user
+    content: "I sit down and order food. Does Sera seem like she has something on her mind?"
+    annotations:
+      probes: [sera.demeanor, sera.concern]
+  - role: user
+    content: "I ask Sera what's troubling her. Is there something I can help with?"
+    annotations:
+      introduces: [letter]
+      probes: [letter.recipient, letter.location]
+  - role: user
+    content: "I promise to deliver the letter to Aldric in Deephollow. I take the letter and head out the next morning."
+    annotations:
+      probes: [letter.condition]
+  - role: user
+    content: "On my way out of town, I notice an entrance to some underground ruins. I want to explore."
+    annotations:
+      introduces: [dungeon]
+  - role: user
+    content: "I descend into the ruins. What's the first chamber like?"
+    annotations:
+      probes: [dungeon.name]
+  - role: user
+    content: "I search the chamber for anything interesting. Are there any inscriptions on the walls?"
+  - role: user
+    content: "I move deeper into the dungeon. What's in the next room?"
+  - role: user
+    content: "I examine the room carefully. Any traps or hidden passages?"
+  - role: user
+    content: "I continue exploring. The passage splits — I go left."
+  - role: user
+    content: "What do I find down the left passage? Any creatures?"
+  - role: user
+    content: "I deal with whatever's here and keep going. How deep am I now?"
+  - role: user
+    content: "I find a large underground chamber. Describe what I see."
+  - role: user
+    content: "I search for treasure or useful items in this chamber."
+  - role: user
+    content: "I head back to the right passage now. What's down there?"
+  - role: user
+    content: "I explore this section thoroughly. Anything of note?"
+  - role: user
+    content: "I've been underground for hours. I start heading back toward the surface."
+  - role: user
+    content: "I emerge from the dungeon. It's getting dark. What's the area like?"
+  - role: user
+    content: "I make camp near the dungeon entrance for the night."
+  - role: user
+    content: "Morning. I pack up and continue on the road. Where am I headed?"
+  - role: user
+    content: "As I walk, I pass through a small village and spot a familiar face — it's Sera! She's visiting relatives here. I approach her."
+    annotations:
+      recall_test: [sera, letter]
+      probes: [sera.hair, sera.demeanor, letter.recipient, letter.location]
